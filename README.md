@@ -169,7 +169,6 @@ As tecnologias utilizadas ou previstas para o desenvolvimento do projeto são:
 * **HTML5** — estrutura das páginas;
 * **CSS3** — estilização, layout e responsividade;
 * **JavaScript** — interações e funcionalidades da aplicação;
-* **Google Fonts** — utilização de fontes para a identidade visual.
 
 ### Armazenamento e funcionalidades atuais
 
@@ -410,14 +409,6 @@ A identidade visual proposta para o projeto utiliza como principais referências
 * Amarelo: `#E7B60B`
 * Amarelo claro: `#F4CE3A`
 * Creme: `#FBF8EF`
-* Tons relacionados a couro
-
-### Tipografia
-
-O projeto utiliza fontes disponíveis pelo **Google Fonts**, com destaque para:
-
-* Baloo 2;
-* Inter.
 
 A proposta visual busca transmitir uma identidade moderna, simples e relacionada ao segmento de bolsas e acessórios.
 
