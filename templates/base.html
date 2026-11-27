@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block titulo %}JMS Bolsas Grajaú{% endblock %} - JMS Bolsas Grajaú</title>
+
+    <link rel="icon" href="{{ url_for('static', filename='imagens/favicon-192.png') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/estilo.css') }}">
+    {% block estilos %}{% endblock %}
+</head>
+
+<body>
+
+    <!-- CABEÇALHO (igual em todas as páginas) -->
+
+    <header class="cabecalho">
+        <div class="wrap cabecalho-conteudo">
+
+            <a class="marca" href="{{ url_for('inicio') }}">
+                <img src="{{ url_for('static', filename='imagens/jms_bolsas_logo_transparente.png') }}"
+                     alt="Logo JMS Bolsas">
+                <span>JMS Bolsas <strong>Grajaú</strong></span>
+            </a>
+
+            <button class="menu-botao" id="menuBotao" aria-label="Abrir menu" aria-expanded="false">☰</button>
+
+            <nav class="menu" id="menu">
+                {% set pagina = request.endpoint %}
+                <a href="{{ url_for('inicio') }}" class="{{ 'ativo' if pagina == 'inicio' }}">Início</a>
+                <a href="{{ url_for('produtos') }}" class="{{ 'ativo' if pagina in ['produtos', 'produto'] }}">Produtos</a>
+                <a href="{{ url_for('sobre') }}" class="{{ 'ativo' if pagina == 'sobre' }}">Sobre</a>
+                <a href="{{ url_for('contato') }}" class="{{ 'ativo' if pagina == 'contato' }}">Contato</a>
+
+                {% if usuario_nome %}
+                    <a href="{{ url_for('pedidos') }}" class="{{ 'ativo' if pagina == 'pedidos' }}">Meus pedidos</a>
+                    <a href="{{ url_for('logout') }}" class="menu-sair" title="Sair da conta">Sair</a>
+                {% else %}
+                    <a href="{{ url_for('login') }}" class="{{ 'ativo' if pagina in ['login', 'cadastro'] }}">Entrar</a>
+                {% endif %}
+
+                <a href="{{ url_for('carrinho') }}" class="menu-carrinho {{ 'ativo' if pagina == 'carrinho' }}" aria-label="Carrinho">
+                    🛒 <span class="menu-carrinho-texto">Carrinho</span>
+                    <span class="contador-carrinho" id="contadorCarrinho" hidden>0</span>
+                </a>
+            </nav>
+
+        </div>
+    </header>
+
+
+    <!-- MENSAGENS (login, cadastro, pedidos...) -->
+
+    {% with mensagens = get_flashed_messages(with_categories=true) %}
+        {% if mensagens %}
+            <div class="wrap mensagens">
+                {% for categoria, mensagem in mensagens %}
+                    <p class="mensagem mensagem-{{ categoria }}">{{ mensagem }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+
+    <main>
+        {% block conteudo %}{% endblock %}
+    </main>
+
+
+    <!-- RODAPÉ -->
+
+    <footer id="contato">
+        <div class="wrap">
+
+            <div>
+                <h3>JMS Bolsas Grajaú</h3>
+                <p>Sua loja de bolsas, mochilas e malas no Grajaú.</p>
+                <p>Variedade, praticidade e atendimento de qualidade para a sua rotina.</p>
+            </div>
+
+            <div>
+                <h3>Navegação</h3>
+                <a href="{{ url_for('produtos') }}">Produtos</a>
+                <a href="{{ url_for('sobre') }}">Sobre a loja</a>
+                <a href="{{ url_for('carrinho') }}">Carrinho</a>
+                {% if usuario_nome %}
+                    <a href="{{ url_for('pedidos') }}">Meus pedidos</a>
+                {% else %}
+                    <a href="{{ url_for('login') }}">Entrar / Cadastrar</a>
+                {% endif %}
+            </div>
+
+            <div>
+                <h3>Contato</h3>
+                <a href="tel:{{ loja.telefone_link }}">{{ loja.telefone }}</a>
+                <a href="https://wa.me/{{ loja.whatsapp_numero }}" target="_blank" rel="noopener">WhatsApp {{ loja.whatsapp }}</a>
+                <a href="mailto:{{ loja.email }}">{{ loja.email }}</a>
+                <a href="{{ loja.mapa }}" target="_blank" rel="noopener">Grajaú - São Paulo - SP</a>
+            </div>
+
+            <div>
+                <h3>Redes sociais</h3>
+                <a href="{{ loja.instagram }}" target="_blank" rel="noopener">Instagram</a>
+                <a href="{{ loja.facebook }}" target="_blank" rel="noopener">Facebook</a>
+            </div>
+
+        </div>
+
+        <p class="copy">© {{ ano_atual }} JMS Bolsas Grajaú — todos os direitos reservados.</p>
+    </footer>
+
+
+    <script src="{{ url_for('static', filename='js/base.js') }}"></script>
+    {% block scripts %}{% endblock %}
+
+</body>
+
+</html>

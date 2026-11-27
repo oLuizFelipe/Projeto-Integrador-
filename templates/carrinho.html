@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+
+{% block titulo %}Carrinho{% endblock %}
+
+{% block estilos %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/carrinho.css') }}">
+{% endblock %}
+
+{% block conteudo %}
+
+    <section class="banner-pagina">
+        <div class="wrap">
+            <h1>Meu carrinho</h1>
+            <p>Confira os produtos que você selecionou.</p>
+        </div>
+    </section>
+
+
+    <section class="wrap carrinho">
+
+        <!-- CARRINHO VAZIO -->
+
+        <div class="carrinho-vazio" id="carrinhoVazio" hidden>
+            <span class="carrinho-vazio-icone">🛒</span>
+            <h2>Seu carrinho está vazio.</h2>
+            <p>Você ainda não adicionou nenhum produto.</p>
+            <a href="{{ url_for('produtos') }}" class="botao">Ver produtos</a>
+        </div>
+
+
+        <div class="carrinho-container" id="carrinhoContainer" hidden>
+
+            <!-- PRODUTOS DO CARRINHO (preenchidos pelo JavaScript) -->
+
+            <div class="lista-carrinho" id="listaCarrinho"></div>
+
+
+            <!-- RESUMO DA COMPRA -->
+
+            <aside class="resumo-carrinho">
+
+                <h2>Resumo da compra</h2>
+
+                <div class="linha-resumo">
+                    <span>Produtos</span>
+                    <span id="quantidadeProdutos">0</span>
+                </div>
+
+                <div class="linha-resumo total">
+                    <span>Total</span>
+                    <span id="totalCarrinho">R$ 0,00</span>
+                </div>
+
+                <button id="botaoFinalizar" class="botao botao-largo">
+                    Finalizar pedido
+                </button>
+
+                {% if not usuario_nome %}
+                    <p class="aviso-login">
+                        Para finalizar, <a href="{{ url_for('login', next=url_for('carrinho')) }}">entre</a>
+                        ou <a href="{{ url_for('cadastro', next=url_for('carrinho')) }}">crie sua conta</a>.
+                    </p>
+                {% endif %}
+
+                <p class="erro-pedido" id="erroPedido" hidden></p>
+
+                <button id="botaoWhatsApp" class="botao-contorno botao-largo">
+                    Enviar pelo WhatsApp
+                </button>
+
+                <a href="{{ url_for('produtos') }}" class="continuar-comprando">← Continuar comprando</a>
+
+            </aside>
+
+        </div>
+
+    </section>
+
+{% endblock %}
+
+{% block scripts %}
+    <script>
+        // Dados enviados pelo Flask para o JavaScript do carrinho
+        const CATALOGO = {{ catalogo | tojson }};
+        const USUARIO_LOGADO = {{ 'true' if usuario_nome else 'false' }};
+        const URL_LOGIN = "{{ url_for('login', next=url_for('carrinho')) }}";
+        const URL_API_PEDIDOS = "{{ url_for('criar_pedido') }}";
+        const WHATSAPP_LOJA = "{{ loja.whatsapp_numero }}";
+    </script>
+    <script src="{{ url_for('static', filename='js/carrinho.js') }}"></script>
+{% endblock %}

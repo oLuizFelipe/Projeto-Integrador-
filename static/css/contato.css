@@ -1,0 +1,116 @@
+/* INFORMAÇÕES DE CONTATO */
+
+.informacoes {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.informacao {
+    background-color: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+    padding: 26px 20px;
+    text-align: center;
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.informacao:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--sombra-forte);
+}
+
+.informacao-icone {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background-color: var(--creme);
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.informacao h3 {
+    margin: 0 0 4px;
+    font-size: 17px;
+}
+
+.informacao p {
+    margin: 0;
+    color: var(--texto-suave);
+}
+
+
+/* ATENDIMENTO */
+
+.atendimento {
+    margin-top: 32px;
+    background-color: var(--preto);
+    color: #C9C3B4;
+    border-radius: 14px;
+    padding: 34px 36px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+.atendimento h2 {
+    color: var(--amarelo);
+    margin: 0 0 6px;
+}
+
+.atendimento p {
+    margin: 0;
+    max-width: 560px;
+}
+
+.atendimento-botoes {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.botao-contorno-claro {
+    display: inline-block;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--amarelo);
+    border: 2px solid var(--amarelo);
+}
+
+.botao-contorno-claro:hover {
+    background-color: var(--amarelo);
+    color: var(--preto);
+}
+
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 900px) {
+
+    .informacoes {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media (max-width: 560px) {
+
+    .informacoes {
+        grid-template-columns: 1fr;
+    }
+
+    .atendimento {
+        padding: 26px 22px;
+    }
+
+}

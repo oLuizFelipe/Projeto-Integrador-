@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block titulo %}Meus pedidos{% endblock %}
+
+{% block estilos %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/conta.css') }}">
+{% endblock %}
+
+{% block conteudo %}
+
+    <section class="banner-pagina">
+        <div class="wrap">
+            <h1>Meus pedidos</h1>
+            <p>Olá, {{ usuario_nome }}! Aqui você acompanha os pedidos feitos na sua conta.</p>
+        </div>
+    </section>
+
+
+    <section class="wrap pedidos">
+
+        {% if pedidos %}
+
+            {% for registro in pedidos %}
+                {% set pedido = registro.pedido %}
+
+                <details class="pedido" {{ 'open' if loop.first }}>
+
+                    <summary class="pedido-cabecalho">
+                        <div>
+                            <strong>Pedido #{{ pedido.id }}</strong>
+                            <span class="pedido-data">{{ pedido.criado_em | data }}</span>
+                        </div>
+                        <span class="pedido-status">{{ pedido.status }}</span>
+                        <span class="pedido-total">{{ pedido.total | moeda }}</span>
+                    </summary>
+
+                    <table class="pedido-itens">
+                        <thead>
+                            <tr>
+                                <th>Produto</th>
+                                <th>Qtd.</th>
+                                <th>Preço</th>
+                                <th>Subtotal</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for item in registro.itens %}
+                                <tr>
+                                    <td><a href="{{ url_for('produto', produto_id=item.produto_id) }}">{{ item.nome }}</a></td>
+                                    <td>{{ item.quantidade }}</td>
+                                    <td>{{ item.preco | moeda }}</td>
+                                    <td>{{ (item.preco * item.quantidade) | moeda }}</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+
+                </details>
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="pedidos-vazio">
+                <span>📦</span>
+                <h2>Você ainda não fez nenhum pedido.</h2>
+                <p>Escolha seus produtos, adicione ao carrinho e finalize o pedido.</p>
+                <a href="{{ url_for('produtos') }}" class="botao">Ver produtos</a>
+            </div>
+
+        {% endif %}
+
+    </section>
+
+{% endblock %}

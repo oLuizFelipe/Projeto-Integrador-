@@ -1,0 +1,18 @@
+{# Cartão de produto reutilizado no início, no catálogo e nos relacionados #}
+{% macro card_produto(p) %}
+<a class="card-produto" href="{{ url_for('produto', produto_id=p.id) }}"
+   data-categoria="{{ p.categoria }}" data-nome="{{ p.nome | lower }}">
+
+    <div class="card-produto-imagem">
+        <img src="{{ url_for('static', filename=p.imagem) }}" alt="{{ p.nome }}"
+             class="{{ 'contain' if p.contain }}" loading="lazy">
+    </div>
+
+    <div class="card-produto-info">
+        <span class="card-produto-categoria">{{ p.categoria }}</span>
+        <h3>{{ p.nome }}</h3>
+        <span class="card-produto-preco">{{ p.preco | moeda }}</span>
+    </div>
+
+</a>
+{% endmacro %}

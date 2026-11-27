@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block titulo %}Página não encontrada{% endblock %}
+
+{% block estilos %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/conta.css') }}">
+{% endblock %}
+
+{% block conteudo %}
+
+    <section class="wrap pedidos">
+        <div class="pedidos-vazio">
+            <span>🔍</span>
+            <h2>Página não encontrada</h2>
+            <p>O produto ou a página que você procura não existe ou foi removido.</p>
+            <a href="{{ url_for('produtos') }}" class="botao">Ver produtos</a>
+        </div>
+    </section>
+
+{% endblock %}

@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% from "_macros.html" import card_produto %}
+
+{% block titulo %}{{ produto.nome }}{% endblock %}
+
+{% block estilos %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/produto.css') }}">
+{% endblock %}
+
+{% block conteudo %}
+
+    <div class="wrap">
+
+        <!-- CAMINHO -->
+
+        <nav class="caminho">
+            <a href="{{ url_for('inicio') }}">Início</a> /
+            <a href="{{ url_for('produtos', categoria=produto.categoria) }}">{{ produto.categoria }}</a> /
+            <span>{{ produto.nome }}</span>
+        </nav>
+
+
+        <!-- PRODUTO -->
+
+        <section class="produto-detalhes">
+
+            <div class="produto-imagem">
+                <img src="{{ url_for('static', filename=produto.imagem) }}"
+                     alt="{{ produto.nome }}" class="{{ 'contain' if produto.contain }}">
+            </div>
+
+            <div class="produto-informacoes">
+
+                <p class="categoria-produto">{{ produto.categoria }}</p>
+
+                <h1>{{ produto.nome }}</h1>
+
+                <p class="preco-produto">{{ produto.preco | moeda }}</p>
+
+                <p class="descricao-produto">{{ produto.descricao }}</p>
+
+
+                <!-- ÁREA DE COMPRA -->
+
+                <div class="area-compra">
+
+                    <button id="botaoCarrinho" class="botao botao-largo" data-produto-id="{{ produto.id }}">
+                        🛒 Adicionar ao carrinho
+                    </button>
+
+                    <a class="botao-contorno botao-largo" target="_blank" rel="noopener"
+                       href="https://wa.me/{{ loja.whatsapp_numero }}?text={{ ('Olá! Tenho interesse no produto: ' ~ produto.nome ~ ' - ' ~ (produto.preco | moeda)) | urlencode }}">
+                        Comprar pelo WhatsApp
+                    </a>
+
+                    <p class="aviso-carrinho" id="avisoCarrinho" hidden>
+                        ✓ Produto adicionado! <a href="{{ url_for('carrinho') }}">Ver carrinho</a>
+                    </p>
+
+                </div>
+
+                <a href="{{ url_for('produtos') }}" class="voltar">← Voltar para produtos</a>
+
+            </div>
+
+        </section>
+
+
+        <!-- PRODUTOS RELACIONADOS -->
+
+        {% if relacionados %}
+        <section class="secao">
+
+            <div class="secao-titulo">
+                <h2>Você também pode gostar</h2>
+                <p>Outros produtos da categoria {{ produto.categoria }}.</p>
+            </div>
+
+            <div class="grade-produtos">
+                {% for p in relacionados %}
+                    {{ card_produto(p) }}
+                {% endfor %}
+            </div>
+
+        </section>
+        {% endif %}
+
+    </div>
+
+{% endblock %}
+
+{% block scripts %}
+    <script src="{{ url_for('static', filename='js/produto.js') }}"></script>
+{% endblock %}

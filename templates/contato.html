@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block titulo %}Contato{% endblock %}
+
+{% block estilos %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/contato.css') }}">
+{% endblock %}
+
+{% block conteudo %}
+
+    <section class="banner-pagina">
+        <div class="wrap">
+            <h1>Entre em contato</h1>
+            <p>Tem alguma dúvida sobre nossos produtos? Fale com a JMS Bolsas Grajaú.</p>
+        </div>
+    </section>
+
+
+    <!-- INFORMAÇÕES -->
+
+    <section class="wrap secao">
+
+        <div class="informacoes">
+
+            <a class="informacao" href="tel:{{ loja.telefone_link }}">
+                <span class="informacao-icone">📞</span>
+                <h3>Telefone</h3>
+                <p>{{ loja.telefone }}</p>
+            </a>
+
+            <a class="informacao" href="https://wa.me/{{ loja.whatsapp_numero }}" target="_blank" rel="noopener">
+                <span class="informacao-icone">💬</span>
+                <h3>WhatsApp</h3>
+                <p>{{ loja.whatsapp }}</p>
+            </a>
+
+            <a class="informacao" href="{{ loja.instagram }}" target="_blank" rel="noopener">
+                <span class="informacao-icone">📷</span>
+                <h3>Instagram</h3>
+                <p>@jmsgrajau</p>
+            </a>
+
+            <a class="informacao" href="{{ loja.mapa }}" target="_blank" rel="noopener">
+                <span class="informacao-icone">📍</span>
+                <h3>Endereço</h3>
+                <p>Grajaú - São Paulo - SP</p>
+            </a>
+
+        </div>
+
+
+        <!-- ATENDIMENTO -->
+
+        <div class="atendimento">
+
+            <div>
+                <h2>Fale com a JMS</h2>
+                <p>
+                    Nossa equipe está disponível para ajudar com dúvidas sobre
+                    produtos, modelos, preços e informações sobre a loja.
+                </p>
+            </div>
+
+            <div class="atendimento-botoes">
+                <a class="botao-secundario" href="https://wa.me/{{ loja.whatsapp_numero }}" target="_blank" rel="noopener">Chamar no WhatsApp</a>
+                <a class="botao-contorno-claro" href="{{ loja.mapa }}" target="_blank" rel="noopener">Ver no mapa</a>
+            </div>
+
+        </div>
+
+    </section>
+
+{% endblock %}

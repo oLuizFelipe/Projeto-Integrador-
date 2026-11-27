@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+
+{% block titulo %}Sobre{% endblock %}
+
+{% block estilos %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/sobre.css') }}">
+{% endblock %}
+
+{% block conteudo %}
+
+    <section class="banner-pagina">
+        <div class="wrap">
+            <h1>Estilo, praticidade e variedade para o seu dia a dia</h1>
+            <p>A JMS Bolsas Grajaú oferece bolsas, mochilas e acessórios para diferentes momentos da sua rotina.</p>
+        </div>
+    </section>
+
+
+    <!-- SOBRE A JMS -->
+
+    <section class="wrap secao">
+
+        <div class="sobre">
+
+            <div class="sobre-texto">
+                <h2>Sobre a JMS Bolsas Grajaú</h2>
+
+                <p>
+                    A JMS Bolsas Grajaú é uma loja criada para oferecer produtos que unem
+                    estilo, praticidade e conforto. Nosso objetivo é proporcionar aos clientes
+                    opções para diferentes necessidades e ocasiões.
+                </p>
+
+                <p>
+                    Em nossa loja você encontra diferentes modelos de bolsas e mochilas,
+                    pensados para acompanhar a rotina, os estudos, o trabalho e os momentos de lazer.
+                </p>
+
+                <p>
+                    Buscamos sempre oferecer uma variedade de produtos para que cada cliente
+                    possa encontrar uma opção que combine com seu estilo e suas necessidades.
+                </p>
+            </div>
+
+            <div class="sobre-logo">
+                <img src="{{ url_for('static', filename='imagens/jms_bolsas_logo_transparente.png') }}" alt="Logo JMS Bolsas">
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- DIFERENCIAIS -->
+
+    <section class="wrap">
+
+        <div class="secao-titulo">
+            <h2>Por que escolher a JMS?</h2>
+            <p>Produtos pensados para diferentes necessidades.</p>
+        </div>
+
+        <div class="diferenciais">
+
+            <div class="diferencial">
+                <h3>Variedade</h3>
+                <p>Diferentes modelos de bolsas, mochilas e produtos para diferentes momentos.</p>
+            </div>
+
+            <div class="diferencial">
+                <h3>Praticidade</h3>
+                <p>Produtos que podem acompanhar sua rotina de estudos, trabalho, viagens e lazer.</p>
+            </div>
+
+            <div class="diferencial">
+                <h3>Estilo</h3>
+                <p>Opções para diferentes estilos e preferências.</p>
+            </div>
+
+            <div class="diferencial">
+                <h3>Atendimento</h3>
+                <p>Buscamos oferecer um atendimento próximo e de qualidade aos nossos clientes.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CHAMADA PARA PRODUTOS -->
+
+    <section class="wrap secao">
+        <div class="chamada-sobre">
+            <div>
+                <h2>Encontre seu próximo produto</h2>
+                <p>Confira nosso catálogo e conheça os modelos disponíveis na JMS Bolsas Grajaú.</p>
+            </div>
+            <a class="botao" href="{{ url_for('produtos') }}">Ver todos os produtos</a>
+        </div>
+    </section>
+
+{% endblock %}

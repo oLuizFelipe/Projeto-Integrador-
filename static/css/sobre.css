@@ -1,0 +1,119 @@
+/* SOBRE A JMS */
+
+.sobre {
+    background-color: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: 14px;
+    padding: 40px;
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: 40px;
+    align-items: center;
+}
+
+.sobre-texto h2 {
+    margin-top: 0;
+    font-size: 26px;
+}
+
+.sobre-texto p {
+    color: var(--texto-suave);
+    font-size: 16px;
+}
+
+.sobre-logo {
+    background-color: var(--preto);
+    border-radius: 14px;
+    padding: 40px;
+    text-align: center;
+}
+
+.sobre-logo img {
+    max-width: 220px;
+}
+
+
+/* DIFERENCIAIS */
+
+.diferenciais {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.diferencial {
+    background-color: var(--branco);
+    border: 1px solid var(--borda);
+    border-top: 4px solid var(--amarelo);
+    border-radius: var(--raio);
+    padding: 24px 20px;
+}
+
+.diferencial h3 {
+    margin: 0 0 8px;
+    font-size: 18px;
+}
+
+.diferencial p {
+    margin: 0;
+    color: var(--texto-suave);
+    font-size: 15px;
+}
+
+
+/* CHAMADA */
+
+.chamada-sobre {
+    background-color: var(--amarelo);
+    background-image: linear-gradient(135deg, var(--amarelo) 0%, var(--amarelo-claro) 100%);
+    border-radius: 14px;
+    padding: 32px 36px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.chamada-sobre h2 {
+    margin: 0 0 4px;
+}
+
+.chamada-sobre p {
+    margin: 0;
+    color: #3A3420;
+}
+
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 900px) {
+
+    .sobre {
+        grid-template-columns: 1fr;
+        padding: 28px;
+    }
+
+    .sobre-logo {
+        order: -1;
+        padding: 24px;
+    }
+
+    .diferenciais {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media (max-width: 560px) {
+
+    .diferenciais {
+        grid-template-columns: 1fr;
+    }
+
+    .chamada-sobre {
+        text-align: center;
+        justify-content: center;
+    }
+
+}

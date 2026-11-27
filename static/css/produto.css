@@ -1,0 +1,154 @@
+/* CAMINHO (Início / Categoria / Produto) */
+
+.caminho {
+    font-size: 14px;
+    color: var(--texto-suave);
+    margin: 24px 0 18px;
+}
+
+.caminho a {
+    color: var(--texto-suave);
+    text-decoration: none;
+}
+
+.caminho a:hover {
+    color: var(--preto);
+    text-decoration: underline;
+}
+
+.caminho span {
+    color: var(--preto);
+}
+
+
+/* ÁREA DO PRODUTO */
+
+.produto-detalhes {
+    background-color: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: 14px;
+    padding: 32px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: center;
+}
+
+
+/* IMAGEM */
+
+.produto-imagem {
+    aspect-ratio: 1 / 1;
+    border-radius: var(--raio);
+    overflow: hidden;
+    position: relative;
+    background-color: var(--branco);
+}
+
+.produto-imagem img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.produto-imagem img.contain {
+    object-fit: contain;
+    padding: 10px;
+}
+
+
+/* INFORMAÇÕES */
+
+.categoria-produto {
+    display: inline-block;
+    background-color: var(--creme);
+    border: 1px solid var(--borda);
+    color: var(--texto-suave);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 4px 10px;
+    border-radius: 20px;
+    margin: 0 0 12px 0;
+}
+
+.produto-informacoes h1 {
+    font-size: 30px;
+    margin: 0 0 10px 0;
+}
+
+.preco-produto {
+    font-size: 30px;
+    font-weight: 700;
+    color: var(--preto);
+    margin: 0 0 4px 0;
+}
+
+.descricao-produto {
+    font-size: 16px;
+    color: var(--texto-suave);
+    margin: 16px 0 24px;
+}
+
+
+/* ÁREA DE COMPRA */
+
+.area-compra {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.aviso-carrinho {
+    margin: 4px 0 0;
+    color: var(--sucesso);
+    font-weight: 600;
+    font-size: 14px;
+    text-align: center;
+}
+
+.aviso-carrinho a {
+    color: var(--preto);
+}
+
+
+/* VOLTAR */
+
+.voltar {
+    display: inline-block;
+    margin-top: 22px;
+    color: var(--texto-suave);
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.voltar:hover {
+    color: var(--preto);
+}
+
+
+/* CELULAR */
+
+@media (max-width: 800px) {
+
+    .produto-detalhes {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        padding: 20px;
+    }
+
+    .produto-imagem {
+        max-height: 360px;
+    }
+
+    .produto-informacoes h1 {
+        font-size: 25px;
+    }
+
+    .preco-produto {
+        font-size: 26px;
+    }
+
+}

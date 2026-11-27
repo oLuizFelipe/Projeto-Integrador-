@@ -1,0 +1,254 @@
+/* ==========================================================
+   CONTA DO CLIENTE: login, cadastro e pedidos
+   ========================================================== */
+
+.conta {
+    display: flex;
+    justify-content: center;
+    padding-top: 48px;
+}
+
+.conta-cartao {
+    background-color: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: 14px;
+    box-shadow: var(--sombra);
+    width: 100%;
+    max-width: 420px;
+    padding: 36px;
+    text-align: center;
+}
+
+.conta-logo {
+    width: 110px;
+    margin-bottom: 8px;
+    background-color: var(--preto);
+    border-radius: 12px;
+    padding: 10px;
+}
+
+.conta-cartao h1 {
+    font-size: 26px;
+    margin: 8px 0 6px;
+}
+
+.conta-subtitulo {
+    color: var(--texto-suave);
+    margin: 0 0 22px;
+}
+
+
+/* FORMULÁRIO */
+
+.formulario {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+}
+
+.formulario label {
+    font-size: 14px;
+    font-weight: 600;
+    margin: 12px 0 6px;
+}
+
+.formulario input {
+    padding: 12px 14px;
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+    font-size: 15px;
+    font-family: inherit;
+    background-color: var(--creme);
+    outline: none;
+}
+
+.formulario input:focus {
+    border-color: var(--amarelo);
+    box-shadow: 0 0 0 3px rgba(231, 182, 11, 0.25);
+    background-color: var(--branco);
+}
+
+.formulario button {
+    margin-top: 22px;
+}
+
+.conta-rodape {
+    margin: 22px 0 0;
+    font-size: 14px;
+    color: var(--texto-suave);
+}
+
+.conta-rodape a {
+    color: var(--preto);
+    font-weight: 600;
+}
+
+
+/* ==========================================================
+   MEUS PEDIDOS
+   ========================================================== */
+
+.pedidos {
+    margin-top: 36px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.pedido {
+    background-color: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.pedido-cabecalho {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 22px;
+    cursor: pointer;
+    list-style: none;
+}
+
+.pedido-cabecalho::-webkit-details-marker {
+    display: none;
+}
+
+.pedido-cabecalho::after {
+    content: "▾";
+    color: var(--texto-suave);
+    transition: transform 0.2s;
+}
+
+.pedido[open] .pedido-cabecalho::after {
+    transform: rotate(180deg);
+}
+
+.pedido-cabecalho > div {
+    flex: 1;
+}
+
+.pedido-cabecalho strong {
+    display: block;
+    color: var(--preto);
+}
+
+.pedido-data {
+    font-size: 13px;
+    color: var(--texto-suave);
+}
+
+.pedido-status {
+    background-color: #FFF4CC;
+    color: #7A5D00;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 20px;
+}
+
+.pedido-total {
+    font-weight: 700;
+    font-size: 17px;
+    color: var(--preto);
+    min-width: 110px;
+    text-align: right;
+}
+
+
+/* TABELA DE ITENS */
+
+.pedido-itens {
+    width: 100%;
+    border-collapse: collapse;
+    border-top: 1px solid var(--borda);
+    font-size: 14px;
+}
+
+.pedido-itens th,
+.pedido-itens td {
+    padding: 12px 22px;
+    text-align: left;
+}
+
+.pedido-itens th {
+    background-color: var(--creme);
+    color: var(--texto-suave);
+    font-weight: 600;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.pedido-itens td {
+    border-top: 1px solid var(--borda);
+}
+
+.pedido-itens th:not(:first-child),
+.pedido-itens td:not(:first-child) {
+    text-align: right;
+}
+
+.pedido-itens a {
+    color: var(--preto);
+}
+
+
+/* NENHUM PEDIDO / 404 */
+
+.pedidos-vazio {
+    background-color: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: 14px;
+    padding: 56px 20px;
+    text-align: center;
+}
+
+.pedidos-vazio span {
+    font-size: 44px;
+}
+
+.pedidos-vazio h2 {
+    margin: 10px 0 6px;
+}
+
+.pedidos-vazio p {
+    color: var(--texto-suave);
+    margin: 0 0 22px;
+}
+
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 560px) {
+
+    .conta {
+        padding-top: 24px;
+    }
+
+    .conta-cartao {
+        padding: 26px 20px;
+    }
+
+    .pedido-cabecalho {
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 16px;
+    }
+
+    .pedido-cabecalho > div {
+        flex-basis: 100%;
+    }
+
+    .pedido-total {
+        min-width: 0;
+        margin-left: auto;
+    }
+
+    .pedido-itens th,
+    .pedido-itens td {
+        padding: 10px 12px;
+    }
+
+}

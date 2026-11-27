@@ -160,28 +160,23 @@ O objetivo é aproximar o cliente da loja e apresentar informações institucion
 
 ---
 
-## 6. Tecnologias Previstas
-
-As tecnologias utilizadas ou previstas para o desenvolvimento do projeto são:
+## 6. Tecnologias Utilizadas
 
 ### Front-end
 
-* **HTML5** — estrutura das páginas;
+* **HTML5** — estrutura das páginas (templates Jinja2 do Flask);
 * **CSS3** — estilização, layout e responsividade;
-* **JavaScript** — interações e funcionalidades da aplicação;
+* **JavaScript** — busca/filtro do catálogo, carrinho e envio do pedido;
+* **LocalStorage** — guarda o carrinho no navegador (id e quantidade de cada produto).
 
-### Armazenamento e funcionalidades atuais
+### Back-end
 
-* **LocalStorage** — armazenamento local de informações do carrinho e dados necessários para algumas interações da aplicação.
+* **Python + Flask** — rotas, cadastro, login, sessão do cliente e registro de pedidos;
+* **Werkzeug** — senhas armazenadas com hash (nunca em texto puro).
 
-### Back-end — evolução prevista
+### Banco de Dados
 
-* **Python** — linguagem prevista para o desenvolvimento do back-end;
-* **Flask** — framework previsto para criação da aplicação web e APIs.
-
-### Banco de Dados — evolução prevista
-
-* **MySQL** — banco de dados previsto para armazenamento de usuários, produtos e pedidos.
+* **SQLite** (`banco.db`) — tabelas `usuarios`, `pedidos` e `itens_pedido`. O arquivo é criado automaticamente na primeira execução.
 
 ---
 
@@ -362,40 +357,45 @@ A área de login/cadastro será disponibilizada como uma funcionalidade adiciona
 
 ---
 
-## 9. Estrutura Inicial do Projeto
-
-A estrutura planejada para a aplicação é:
+## 9. Estrutura do Projeto
 
 ```text
 Projeto-Integrador/
 │
-├── inicio.html
-├── produtos.html
-├── produto.html
-├── sobre.html
-├── contato.html
-├── carrinho.html
+├── app.py              ← aplicação Flask (rotas, login, cadastro, pedidos)
+├── produtos.py         ← catálogo de produtos (fonte única de nomes e preços)
+├── criar_usuario.py    ← cria um usuário de teste
+├── requirements.txt
+├── banco.db            ← criado automaticamente (SQLite)
 │
-├── css/
-│   ├── estilo.css
-│   ├── inicio.css
-│   ├── produtos.css
-│   ├── produto.css
-│   ├── sobre.css
-│   ├── contato.css
-│   └── carrinho.css
+├── templates/
+│   ├── base.html       ← cabeçalho e rodapé usados por todas as páginas
+│   ├── _macros.html    ← cartão de produto reutilizável
+│   ├── inicio.html, produtos.html, produto.html, carrinho.html
+│   ├── sobre.html, contato.html
+│   ├── login.html, cadastro.html, pedidos.html
+│   └── 404.html
 │
-├── js/
-│   ├── produtos.js
-│   ├── produto.js
-│   └── carrinho.js
-│
-└── imagens/
-    ├── logo
-    ├── produtos
-    ├── bolsas
-    └── malas
+└── static/
+    ├── css/   (estilo.css + um arquivo por página)
+    ├── js/    (base.js, produtos.js, produto.js, carrinho.js)
+    └── imagens/
 ```
+
+### Como executar
+
+```bash
+pip install -r requirements.txt
+python app.py
+```
+
+Acesse **http://127.0.0.1:5000**. Para criar um usuário de teste (`teste@gmail.com` / `123456`), rode `python criar_usuario.py`. Novas contas podem ser criadas pelo próprio site, em **Entrar → Cadastre-se** (`/cadastro`).
+
+### Área do cliente
+
+* **Cadastro** (`/cadastro`) e **login** (`/login`) com validação no servidor;
+* **Finalizar pedido** no carrinho: o pedido é salvo no banco (o total é recalculado no servidor com os preços do catálogo);
+* **Meus pedidos** (`/pedidos`): lista os pedidos do cliente com itens, data, status e total.
 
 ---
 
